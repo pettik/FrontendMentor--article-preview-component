@@ -1,36 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Article preview component</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
-
-  Shift the overall look and feel by adding these wonderful 
-  touches to furniture in your home
-
-  Ever been in a room and felt like something was missing? Perhaps 
-  it felt slightly bare and uninviting. I’ve got some simple tips 
-  to help you make any room feel complete.
-
-  Michelle Appleton
-  28 Jun 2020
-
-  Share
-  
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
+    <title>Frontend Mentor | Article preview component</title>
+  </head>
+  <body>
+<img src="https://github.com/pettik/FrontendMentor--article-preview-component/blob/main/design/desktop-active-state.jpg?raw=true" class="sablona">
+<div class="container">
+  <div class="article-image">
+    <img src="https://raw.githubusercontent.com/pettik/FrontendMentor--article-preview-component/main/images/drawers.jpg" alt="article image">
   </div>
-</body>
+  <div class="article-text">
+    <h1>Shift the overall look and feel by adding these wonderful touches to furniture in your home 
+    </h1>
+    <p>
+      Ever been in a room and felt like something was missing? Perhaps it felt slightly bare and uninviting. I've got some simple tips to help you make any room feel complete.
+    </p>
+    <article class="article-text-box">
+      <div class="article-text-box__image">
+        <img src="https://raw.githubusercontent.com/pettik/FrontendMentor--article-preview-component/main/images/avatar-michelle.jpg" alt="Michelle avatar">
+      </div>
+      <div class="name-date">
+        <h3>Michelle Appelton</h3>
+        <p>28 Jun 2020</p>
+      </div>
+      <div class="share-area">
+
+        <article class="sharing-box zmiz">
+          <p>SHARE</p>
+          <div class="ikonky">
+            <ion-icon name="logo-facebook" class="iconka"></ion-icon>
+            <ion-icon name="logo-twitter" class="iconka"></ion-icon>
+            <ion-icon name="logo-pinterest" class="iconka"></ion-icon>
+          </div>
+        </article>
+        <div class="article-text-box__share">
+          <img src="https://raw.githubusercontent.com/pettik/FrontendMentor--article-preview-component/e8f88be77993405815c145363cfcdad9dfb39341/images/icon-share.svg" alt="share icon">
+        </div>
+      </div>
+      </article>
+  </div>
+  
+</div>
+    <div class="attribution">
+      Challenge by
+      <a href="https://github.com/pettik/" target="_blank">Frontend Mentor</a>.
+      Coded by <a href="#">Petr Bednarski</a>.
+    </div>
+
+    <script src="https://unpkg.com/ionicons@latest/dist/ionicons.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
