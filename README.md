@@ -1,94 +1,103 @@
-# Frontend Mentor - Article preview component
+# Article preview component
 
-![Design preview for the Article preview component coding challenge](./design/desktop-preview.jpg)
+A responsive article card built with HTML, CSS, and vanilla JavaScript for the Frontend Mentor Article preview component challenge. It combines an image, article summary, author details, and an accessible share panel.
 
-## Welcome! 👋
+## Features
 
-Thanks for checking out this front-end coding challenge.
+- A vertical card on small screens and a horizontal card on larger screens, with fluid widths and space around the card.
+- A share button that reveals Facebook, Twitter, and Pinterest links for the current page.
+- A bottom share bar on mobile and a positioned share bubble on desktop.
+- Visible hover and keyboard focus states, an expanded-state announcement, and support for reduced motion.
+- Closing the share panel with the button, an outside click, or Escape; Escape returns focus to the button.
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Screenshots
 
-**To do this challenge, you need a basic understanding of HTML, CSS and a tiny bit of JavaScript.**
+These screenshots show the implemented page, rather than the supplied design references.
 
-## The challenge
+![Implemented desktop article card with the share bubble open](./docs/screenshots/desktop-share.png)
 
-Your challenge is to build out this article preview component and get it looking as close to the design as possible.
+<p>
+  <img src="./docs/screenshots/mobile.png" alt="Implemented mobile article card with author details and the share panel closed" width="260" />
+  <img src="./docs/screenshots/mobile-share.png" alt="Implemented mobile article card with its bottom share bar open" width="260" />
+</p>
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+Captured at 1440 x 800 pixels on desktop and 375 x 667 pixels on mobile.
 
-The only JavaScript you'll need for this challenge is to initiate the share options when someone clicks the share icon.
+## Project links
 
-Your users should be able to: 
+- [Source repository](https://github.com/pettik/FrontendMentor--article-preview-component)
+- [Article preview component challenge](https://www.frontendmentor.io/challenges/article-preview-component-dYBN_pYFT)
 
-- View the optimal layout for the component depending on their device's screen size
-- See the social media share links when they click the share icon
+A verified live demo URL is not currently available. GitHub Pages is not enabled for this repository; use the local preview instructions below.
 
-Want some support on the challenge? [Join our Slack community](https://www.frontendmentor.io/slack) and ask questions in the **#help** channel.
+## Built with
 
-## Where to find everything
+- Semantic HTML: a main landmark, article, footer, native button, and machine-readable date.
+- CSS Grid for page centering and Flexbox for the card, author row, and share links.
+- Mobile-first CSS, fluid sizing with `min()` and `calc()`, relative units, and media queries at `48rem` and `58rem`.
+- CSS custom properties for the color palette and shadows, plus `object-fit` for image cropping.
+- Vanilla JavaScript DOM events, a single share-state function, and `URL` / `URLSearchParams` for share links.
+- `aria-expanded`, `aria-controls`, the `hidden` attribute, `:focus-visible`, and `prefers-reduced-motion`.
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+Images and SVG icons are stored in `images/`. Manrope is loaded from Google Fonts, with a sans-serif fallback. No framework, package installation, or build step is required.
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## Run locally
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+Clone the repository and serve its root with Python 3:
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+```sh
+git clone https://github.com/pettik/FrontendMentor--article-preview-component.git
+cd FrontendMentor--article-preview-component
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+Open [the local preview](http://127.0.0.1:8000) in a browser. Stop the server with Ctrl+C.
 
-## Building your project
+## Lessons and implementation decisions
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### Fluid sizing instead of scaling
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+Scaling a fixed-width card made it wider than a narrow phone viewport. The mobile card now uses `width: min(calc(100% - 2rem), 20.4375rem)`, which keeps side gutters while limiting its maximum width. Content determines the card height, so longer text can expand naturally.
 
-## Deploying your project
+The desktop share bubble needs room beyond the card. It stays aligned to the right edge at intermediate widths and becomes centered over the button at wider widths. This avoids horizontal overflow near the layout breakpoint.
 
-As mentioned above, there are many ways to host your project for free. Our recommend hosts are:
+### One source of truth for sharing
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+The share interaction needs to update the visible panel, the button style, and the state exposed to assistive technology together. The `setShareOpen(isOpen)` function updates `hidden`, `.is-active`, and `aria-expanded` in one place.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+Using `hidden` also removes closed-panel links from keyboard navigation; changing opacity alone would leave invisible links available. A native button supplies Enter and Space activation, while the Escape handler closes the panel and restores focus.
 
-## Create a custom `README.md`
+### Interactive states need visible feedback
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+A pointer cursor and a transition did not provide a visible hover state on their own. The share button now changes its background and icon color on hover, and keyboard users get a separate focus outline. Reduced-motion preferences disable the transitions.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+## Validation
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+The implementation was checked in Chrome at 17 viewport sizes spanning 320 to 1920 pixels, including short windows and landscape layouts. Checks covered image loading, horizontal overflow, share-panel placement, state synchronization, toggling, outside clicks, and Escape focus restoration.
 
-## Submitting your solution
+No test runner is currently checked into the repository. To review a change locally:
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+1. Check widths around 320, 375, 768, 928, and 1440 pixels, plus a short landscape window. Open the share panel and confirm that the page has no horizontal scrolling.
+2. Use Tab to reach the share button. Open it with Enter or Space, then tab through the social links.
+3. Press Escape and confirm that focus returns to the share button. Reopen the panel and test both an outside click and a second button click.
+4. Check hover, visible keyboard focus, image loading, and the browser console.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+## Next improvements
 
-## Sharing your solution
+- Add repeatable browser regression checks for layout breakpoints and keyboard navigation.
+- Check text enlargement, font fallbacks, and interaction behavior in additional browsers.
+- Publish a live demo and add its URL after verifying the deployed page.
 
-There are multiple places you can share your solution:
+## Commit practice
 
-1. Share your solution page in the **#finished-projects** channel of the [Slack community](https://www.frontendmentor.io/slack). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+Group a complete behavior into one commit, even when it touches HTML, CSS, and JavaScript. Keep unrelated documentation or formatting changes separate. Use an imperative subject that explains the result, for example:
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+- `Add fluid mobile and desktop article layouts`
+- `Implement accessible share panel controls`
+- `Document solution with desktop and mobile screenshots`
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+Review `git diff --stat`, `git diff --check`, and the staged diff before committing. Consolidate exploratory edits before publishing a branch so that each commit represents a reviewable milestone.
 
-## Got feedback for us?
+## Author
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+[Petr Bednarski](https://github.com/pettik)
